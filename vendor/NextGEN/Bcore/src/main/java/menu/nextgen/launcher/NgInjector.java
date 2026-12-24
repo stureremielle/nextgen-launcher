@@ -16,6 +16,9 @@ import java.io.File;
 public class NgInjector {
     private static final String TAG = "NgInjector";
     private static final String MOD_LIB = "libmodmenu.so";
+    /** Per-game mod libs ship in the host's jniLibs and override the generic overlay. */
+    private static final String MLBB_PKG = "com.mobile.legends";
+    private static final String MLBB_LIB = "libmlbbmod.so";
     private static boolean sLoaded = false;
 
     public static synchronized void inject(String packageName, String processName) {
@@ -45,8 +48,11 @@ public class NgInjector {
             }
         }
         try {
+            // Per-game override: MLBB gets its own C++ mod menu (self-drawing overlay,
+            // hooks the game natively), not the generic Rust demo overlay.
+            String modLib = MLBB_PKG.equals(packageName) ? MLBB_LIB : MOD_LIB;
             String libDir = NextGenCore.getContext().getApplicationInfo().nativeLibraryDir;
-            File so = new File(libDir, MOD_LIB);
+            File so = new File(libDir, modLib);
             Log.w(TAG, "nextgenlauncher: inject target=" + packageName + " proc=" + processName
                     + " so=" + so.getAbsolutePath() + " exists=" + so.exists());
             if (so.exists()) {
@@ -86,7 +92,9 @@ public class NgInjector {
                     if (v == null || v.isEmpty()) v = ovDef;
                     overlayOn = !"0".equals(v);
                 } catch (Throwable ignored) { }
-                if (overlayOn) {
+                // The per-game C++ mod menus draw their own overlay; OverlayHost
+                // drives only the generic Rust egui overlay.
+                if (overlayOn && !MLBB_PKG.equals(packageName)) {
                     OverlayHost.show();
                 } else {
                     Log.w(TAG, "nextgenlauncher: overlay disabled (debug.nextgenlauncher.overlay=0)");
