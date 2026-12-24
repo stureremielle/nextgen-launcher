@@ -30,6 +30,8 @@ impl LocalFakeDataSource {
             description: desc.into(),
         };
         vec![
+            a("com.mobile.legends", "Mobile Legends: Bang Bang", Plus, "https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=s120-rw",
+              "Drone camera view, map hack (reveal all players on the minimap), and floating in-game mod menu toggles."),
             a("com.kingdom.gwanyuIdle", "Guan Yu Idle", Plus, "https://play-lh.googleusercontent.com/tWai-WMATFb3wU9cCIudyRivoxvIlNPoW1k_9aYbpfNl5w6CFKkkCObjVqfrkgE4Ub0ha6KuL1BQlvfHvgDz=s120-rw",
               "God mode, unlimited gems and gold, and x10 idle rewards. Toggle each cheat from the in-game mod menu without a restart."),
             a("com.mouseduck.seawar", "Idle Poseidon", Plus, "https://play-lh.googleusercontent.com/GlDw8Ug1YXYzQvI2GXMbA7jdrWOL0AZAnoh4o44PM6VHdJaC5yC2eTnOJgHuU8dUIiFMezZGwh3RTTtH8Xysdy4=s120-rw",
